@@ -81,7 +81,7 @@ export default function HisaabLedgerLogo({
         <div className="flex flex-col">
           <div
             className={`flex items-center tracking-tight leading-none font-extrabold text-[1.18rem] font-sans ${
-              textColor === "light" ? "text-white" : "text-[var(--coffee)] dark:text-zinc-100"
+              textColor === "light" ? "text-white" : "text-[var(--coffee)]"
             }`}
           >
             <span>Hisaab</span>
@@ -90,7 +90,7 @@ export default function HisaabLedgerLogo({
             </span>
           </div>
           <span
-            className={`text-[9px] uppercase tracking-widest font-semibold mt-0.5 ${
+            className={`hidden sm:block text-[9px] uppercase tracking-widest font-semibold mt-0.5 ${
               textColor === "light" ? "text-white/60" : "text-[var(--text-muted)]"
             }`}
           >

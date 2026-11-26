@@ -120,7 +120,7 @@ export default function Home() {
 
   return (
     <main
-      className="relative w-full -my-8 -mx-4 sm:-mx-6 overflow-x-hidden bg-[var(--paper)]"
+      className="relative w-full -my-8 overflow-x-hidden bg-[var(--paper)]"
       onPointerMove={(e) => {
         mouseX.set(e.clientX);
         mouseY.set(e.clientY);
@@ -128,7 +128,7 @@ export default function Home() {
     >
       {cursorMotion && (
         <motion.div
-          className="pointer-events-none fixed z-[80] hidden size-4 w-4 h-4 rounded-full bg-[var(--coral)] mix-blend-difference md:block"
+          className="pointer-events-none fixed z-[80] size-4 w-4 h-4 rounded-full bg-[var(--coral)] mix-blend-difference"
           style={{ left: cursorX, top: cursorY, x: "-50%", y: "-50%" }}
         />
       )}
@@ -136,7 +136,7 @@ export default function Home() {
       {/* ─── HERO — same absolute-card structure as capstone ─── */}
       <section
         ref={heroRef}
-        className="relative min-h-[900px] overflow-hidden bg-[var(--paper)] px-5 pb-20 pt-40 md:min-h-[1020px] md:px-10 md:pt-48"
+        className="relative overflow-hidden bg-[var(--paper)] px-5 pb-16 pt-28 md:min-h-[920px] md:px-10 md:pb-20 md:pt-44"
       >
         <div className="absolute inset-0 grain pointer-events-none" />
 
@@ -156,7 +156,7 @@ export default function Home() {
             AI Token Metering &amp; Cost Intelligence
           </motion.div>
 
-          <h1 className="font-grotesk text-[clamp(2.75rem,11vw,12.8rem)] font-medium leading-[.85] tracking-[-.07em] md:leading-[.75] md:tracking-[-.085em]">
+          <h1 className="font-grotesk text-[clamp(2.75rem,11vw,12.8rem)] font-medium leading-[1.02] tracking-[-.06em] md:leading-[.95] md:tracking-[-.07em]">
             <motion.span
               initial={{ x: "-15%", opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
@@ -176,61 +176,99 @@ export default function Home() {
           </h1>
         </motion.div>
 
-        {/* Left floating card — scroll-tilt (coffee bg) */}
-        <motion.div
-          style={{ rotate: cardRotate }}
-          className="absolute left-[6%] top-[62%] hidden w-52 rounded-3xl bg-[var(--coffee)] p-5 text-white shadow-xl md:block"
+        {/* Mobile 2-card watermark grid — compact side-by-side */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-8 grid grid-cols-2 gap-3 opacity-35 md:hidden"
         >
-          <p className="text-[10px] uppercase tracking-widest text-[var(--coral)] opacity-80 font-mono">
-            Inbound AI Call
-          </p>
-          <p className="mt-14 font-grotesk text-2xl font-semibold leading-tight">
-            1,420 tokens
-          </p>
-          <p className="mt-1 text-[11px] text-white/55">Prompt: 820 · Completion: 600</p>
-          <div className="mt-3 inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-[#f6d99a]">
-            $0.00284 USD
-          </div>
-        </motion.div>
-
-        {/* Right floating card — float animation (cream bg) */}
-        <motion.div
-          animate={{ y: [0, -18, 0], rotate: [5, 2, 5] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute right-[6%] top-[56%] w-44 rounded-3xl bg-[var(--coral-light)] p-5 shadow-xl md:w-60 border border-[var(--coral)]/20"
-        >
-          <div className="flex justify-between items-center text-[10px] uppercase tracking-widest text-[var(--coffee)] opacity-60 font-mono">
-            <span>Quota Status</span>
-            <span className="bg-[var(--coral)] text-white px-1.5 py-0.5 rounded-full opacity-100">ACTIVE</span>
-          </div>
-          <div className="mt-10 space-y-2">
-            <div className="flex justify-between text-xs text-[var(--coffee)]">
-              <span>Tenant Quota</span>
-              <span className="font-semibold">82%</span>
+          <div className="rounded-2xl bg-[var(--coffee)] p-3.5 text-white shadow-md">
+            <p className="text-[9px] uppercase tracking-widest text-[var(--coral)] opacity-80 font-mono">
+              Inbound AI Call
+            </p>
+            <p className="mt-3 font-grotesk text-lg font-semibold leading-tight">
+              1,420 tokens
+            </p>
+            <p className="mt-1 text-[10px] text-white/55">Prompt: 820 · Comp: 600</p>
+            <div className="mt-2 inline-block font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-[#f6d99a]">
+              $0.00284 USD
             </div>
-            <div className="h-2 w-full rounded-full bg-[var(--border-color)] overflow-hidden">
-              <div className="h-full bg-[var(--coral)] w-[82%]" />
-            </div>
-            <p className="text-[10px] text-[var(--muted)]">Monthly quota policy enforced</p>
           </div>
-        </motion.div>
 
-        {/* Centre spinning HisaabLedger rotatory logo - placed behind text on mobile and positioned cleanly */}
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-          className="absolute z-0 bottom-[14%] right-[8%] md:bottom-[12%] md:left-[47%] md:right-auto flex items-center justify-center rounded-full shadow-2xl cursor-pointer hover:scale-110 transition-transform opacity-75 md:opacity-100 pointer-events-none md:pointer-events-auto"
+          <div className="rounded-2xl bg-[var(--coral-light)] p-3.5 shadow-md border border-[var(--coral)]/20">
+            <div className="flex justify-between items-center text-[9px] uppercase tracking-widest text-[var(--coffee)] opacity-60 font-mono">
+              <span>Quota</span>
+              <span className="bg-[var(--coral)] text-white px-1.5 py-0.5 rounded-full opacity-100">ACTIVE</span>
+            </div>
+            <div className="mt-3 space-y-1.5">
+              <div className="flex justify-between text-[11px] text-[var(--coffee)]">
+                <span>Tenant Quota</span>
+                <span className="font-semibold">82%</span>
+              </div>
+              <div className="h-1.5 w-full rounded-full bg-[var(--border-color)] overflow-hidden">
+                <div className="h-full bg-[var(--coral)] w-[82%]" />
+              </div>
+              <p className="text-[9px] text-[var(--muted)]">Monthly policy enforced</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right-side interlocked rings + cards watermark cluster */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[4%] top-[16%] z-0 hidden md:flex items-center justify-center opacity-25"
         >
-          <HisaabLedgerMark size={84} rounded="rounded-full" className="md:hidden border-2 border-[var(--coral)]/40 shadow-xl" />
-          <HisaabLedgerMark size={112} rounded="rounded-full" className="hidden md:flex border-2 border-[var(--coral)]/40 shadow-xl" />
-        </motion.div>
+          {/* Left-tilted ring + Quota Status card (cream) */}
+          <div className="relative -mr-10 -rotate-12">
+            <div className="absolute -inset-3 rounded-full border-[6px] border-[var(--coral)]/45 shadow-sm" />
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="relative w-56 rounded-3xl bg-[var(--coral-light)] p-5 shadow-xl border border-[var(--coral)]/25"
+            >
+              <div className="flex justify-between items-center text-[10px] uppercase tracking-widest text-[var(--coffee)] opacity-60 font-mono">
+                <span>Quota Status</span>
+                <span className="bg-[var(--coral)] text-white px-1.5 py-0.5 rounded-full opacity-100">ACTIVE</span>
+              </div>
+              <div className="mt-8 space-y-2">
+                <div className="flex justify-between text-xs text-[var(--coffee)]">
+                  <span>Tenant Quota</span>
+                  <span className="font-semibold">82%</span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-[var(--border-color)] overflow-hidden">
+                  <div className="h-full bg-[var(--coral)] w-[82%]" />
+                </div>
+                <p className="text-[10px] text-[var(--muted)]">Monthly quota policy enforced</p>
+              </div>
+            </motion.div>
+          </div>
 
-        {/* Bottom-left narrative + CTA — z-20 so text and buttons are strictly above the rotating circle */}
-        <div className="relative md:absolute mt-24 md:mt-0 bottom-auto md:bottom-10 left-auto md:left-10 z-20 max-w-[380px]">
-          <p className="text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+          {/* Right-tilted ring + Inbound AI Call card (brown) */}
+          <div className="relative mt-10 rotate-12">
+            <div className="absolute -inset-3 rounded-full border-[6px] border-[#f6d99a]/50 shadow-sm" />
+            <motion.div
+              style={{ rotate: cardRotate }}
+              className="relative w-52 rounded-3xl bg-[var(--coffee)] p-5 text-white shadow-xl"
+            >
+              <p className="text-[10px] uppercase tracking-widest text-[var(--coral)] opacity-80 font-mono">
+                Inbound AI Call
+              </p>
+              <p className="mt-10 font-grotesk text-2xl font-semibold leading-tight">
+                1,420 tokens
+              </p>
+              <p className="mt-1 text-[11px] text-white/55">Prompt: 820 · Completion: 600</p>
+              <div className="mt-3 inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-[#f6d99a]">
+                $0.00284 USD
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Left-aligned narrative + CTA */}
+        <div className="relative z-20 mx-auto mt-10 flex max-w-7xl flex-col items-start text-left md:mt-16">
+          <p className="max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-[var(--muted)]">
             Turn opaque AI consumption into tamper-evident ledgers, granular tenant analytics, and sub-cent billing precision.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
+          <div className="mt-5 flex flex-wrap justify-start gap-2.5 sm:gap-3">
             <Link
               href="/signup"
               className="inline-flex items-center gap-2 rounded-full bg-[var(--coffee)] px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-[var(--coral)] transition-all hover:-translate-y-0.5"
@@ -247,6 +285,16 @@ export default function Home() {
             </Link>
           </div>
         </div>
+
+        {/* Centre spinning HisaabLedger rotatory logo - centered below narrative */}
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+          className="flex mx-auto mt-8 w-fit items-center justify-center rounded-full shadow-2xl cursor-pointer hover:scale-110 transition-transform"
+        >
+          <HisaabLedgerMark size={84} rounded="rounded-full" className="md:hidden border-2 border-[var(--coral)]/40 shadow-xl" />
+          <HisaabLedgerMark size={112} rounded="rounded-full" className="hidden md:flex border-2 border-[var(--coral)]/40 shadow-xl" />
+        </motion.div>
       </section>
 
       {/* ─── MARQUEE ─── */}
@@ -256,7 +304,7 @@ export default function Home() {
 
       {/* ─── HOW IT WORKS ─── */}
       <section id="how" className="bg-[var(--coffee)] px-5 py-28 text-white md:px-10 md:py-40">
-        <div className="mx-auto max-w-[1400px]">
+        <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 md:grid-cols-[1fr_1.7fr]">
             <div className="text-xs uppercase tracking-[.18em] text-white/50">01 — The system</div>
             <motion.h2
@@ -264,7 +312,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-15%" }}
               transition={{ duration: 1, ease }}
-              className="font-grotesk text-[clamp(3.2rem,7vw,7.6rem)] font-medium leading-[.9] tracking-[-.065em]"
+              className="font-grotesk text-[clamp(3.2rem,7vw,7.6rem)] font-medium leading-[1.05] tracking-[-.05em]"
             >
               From raw API calls to{" "}
               <span className="text-[var(--coral)]">auditable</span> financial intelligence.
@@ -338,7 +386,7 @@ export default function Home() {
       {/* ─── CAPABILITIES ─── */}
       <section id="features" className="bg-[var(--paper)] py-28 md:py-40">
         <div className="px-5 md:px-10">
-          <p className="mx-auto mb-14 max-w-[1400px] text-xs uppercase tracking-[.18em] text-[var(--muted)]">
+          <p className="mx-auto mb-14 max-w-7xl text-xs uppercase tracking-[.18em] text-[var(--muted)]">
             02 — Ledger capabilities
           </p>
         </div>
@@ -357,12 +405,12 @@ export default function Home() {
               <motion.div
                 variants={{ idle: { x: 0 }, hover: { x: 24 } }}
                 transition={{ duration: 0.45, ease }}
-                className="mx-auto flex max-w-[1400px] items-center justify-between gap-8"
+                className="mx-auto flex max-w-7xl items-center justify-between gap-8"
               >
                 <div className="flex items-center gap-5 md:gap-12">
                   <span className="text-xs text-[var(--muted)]">0{i + 1}</span>
                   <div>
-                    <h3 className="font-grotesk text-[clamp(1.8rem,4vw,4.5rem)] font-medium leading-none tracking-[-.055em]">
+                    <h3 className="font-grotesk text-[clamp(1.8rem,4vw,4.5rem)] font-medium leading-[1.08] tracking-[-.04em]">
                       {item.text}
                     </h3>
                     <p className="mt-1 text-sm text-[var(--muted)]">{item.sub}</p>
@@ -385,7 +433,7 @@ export default function Home() {
 
       {/* ─── PRICING PLANS ─── */}
       <section id="pricing" className="bg-[var(--coffee)] px-5 py-28 text-white md:px-10 md:py-36 border-t border-[var(--line)]/10">
-        <div className="mx-auto max-w-[1400px]">
+        <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 md:grid-cols-[1fr_1.7fr] mb-20">
             <div className="text-xs uppercase tracking-[.18em] text-white/50">03 — Transparent Pricing</div>
             <div>
@@ -394,7 +442,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10%" }}
                 transition={{ duration: 0.8, ease }}
-                className="font-grotesk text-[clamp(2.8rem,6vw,6.5rem)] font-medium leading-[.9] tracking-[-.065em]"
+                className="font-grotesk text-[clamp(2.8rem,6vw,6.5rem)] font-medium leading-[1.05] tracking-[-.05em]"
               >
                 Simple, predictable <span className="text-[var(--coral)]">tier limits</span>.
               </motion.h2>
@@ -527,13 +575,13 @@ export default function Home() {
 
       {/* ─── ABOUT SECTION ON LANDING ─── */}
       <section id="about" className="bg-[var(--paper)] px-5 py-28 text-[var(--coffee)] md:px-10 md:py-36 border-t border-[var(--line)]">
-        <div className="mx-auto max-w-[1400px]">
+        <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] items-center">
             <div>
               <p className="text-xs uppercase tracking-[.18em] text-[var(--muted)] mb-4">
                 04 — Capstone Mission
               </p>
-              <h2 className="font-grotesk text-[clamp(2.8rem,5.5vw,5.5rem)] font-medium leading-[.95] tracking-[-.06em]">
+              <h2 className="font-grotesk text-[clamp(2.8rem,5.5vw,5.5rem)] font-medium leading-[1.05] tracking-[-.05em]">
                 Built for <span className="text-[var(--coral)]">audit-grade</span> AI accounting.
               </h2>
               <p className="mt-6 text-base leading-relaxed text-[var(--muted)]">
@@ -635,7 +683,7 @@ export default function Home() {
           <HisaabLedgerMark size={580} rounded="rounded-[90px]" className="!shadow-none !border-none" />
         </motion.div>
 
-        <div className="relative z-10 mx-auto max-w-[1400px]">
+        <div className="relative z-10 mx-auto max-w-7xl">
           <p className="mb-7 text-xs uppercase tracking-[.18em]">
             Accurate metering. Clear accounting.
           </p>

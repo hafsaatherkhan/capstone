@@ -253,7 +253,7 @@ export default function Navbar() {
             - On app/dashboard pages: Only Hamburger Menu (User info, account links, docs, platform nav, logout are inside) */}
         {isLandingPage ? (
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            {/* Custom Cursor Toggle Button - hidden on small mobile to prevent squishing */}
+            {/* Custom Cursor Toggle Button - icon only */}
             <button
               type="button"
               onClick={toggleCursor}
@@ -262,19 +262,16 @@ export default function Navbar() {
                   ? "Interactive cursor ON (Click to turn OFF)"
                   : "Interactive cursor OFF (Click to turn ON)"
               }
-              className={`hidden sm:flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl text-xs font-semibold transition-all shadow-sm active:scale-95 cursor-pointer ${
+              className={`flex items-center justify-center p-1.5 sm:p-2 rounded-xl border border-[#2e1e1a]/25 transition-all shadow-sm active:scale-95 cursor-pointer shrink-0 ${
                 cursorEnabled
-                  ? "bg-[var(--coral)] text-white border border-[var(--coral)] hover:opacity-90 shadow-[var(--coral)]/20"
-                  : "bg-transparent text-[var(--coral)] border-2 border-[var(--coral)] hover:bg-[var(--coral-light)]"
+                  ? "bg-[var(--coral-light)]/50 hover:bg-[var(--coral-light)]"
+                  : "bg-transparent hover:bg-[#2e1e1a]/5"
               }`}
               aria-label={`Interactive Cursor ${cursorEnabled ? "ON" : "OFF"}`}
             >
               <MousePointer
-                className={`w-4 h-4 ${cursorEnabled ? "text-white fill-white" : "text-[var(--coral)]"}`}
+                className={`w-4 h-4 text-[var(--coral)] ${cursorEnabled ? "fill-[var(--coral)]/20" : ""}`}
               />
-              <span className="hidden sm:inline font-mono text-[11px] font-bold">
-                {cursorEnabled ? "ON" : "OFF"}
-              </span>
             </button>
 
             {/* Get Started / Dashboard button */}
@@ -287,13 +284,21 @@ export default function Navbar() {
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
             ) : (
-              <Link
-                href="/signup"
-                className="flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[var(--coral)] hover:bg-[#d05c42] text-white text-xs font-semibold shadow-sm hover:shadow transition-all active:scale-95 group shrink-0"
-              >
+              <>
+                <Link
+                  href="/login"
+                  className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-xl border border-[var(--coral)] text-xs font-semibold text-[var(--coffee)] hover:bg-[var(--coral-light)] transition-all shrink-0"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/signup"
+                  className="flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[var(--coral)] hover:bg-[#d05c42] text-white text-[11px] sm:text-xs font-semibold shadow-sm hover:shadow transition-all active:scale-95 group shrink-0 whitespace-nowrap"
+                >
                 <span>Get Started</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
+              </>
             )}
           </div>
         ) : (
