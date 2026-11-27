@@ -687,7 +687,7 @@ export default function Home() {
           <p className="mb-7 text-xs uppercase tracking-[.18em]">
             Accurate metering. Clear accounting.
           </p>
-          <h2 className="max-w-5xl font-grotesk text-[clamp(4rem,10vw,10rem)] font-medium leading-[.78] tracking-[-.08em]">
+          <h2 className="max-w-5xl font-grotesk text-[clamp(2.25rem,11vw,10rem)] font-medium leading-[.78] tracking-[-.08em]">
             CONTROL YOUR
             <br />
             AI CONSUMPTION.
